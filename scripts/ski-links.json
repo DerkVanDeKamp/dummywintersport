@@ -1,0 +1,189 @@
+{
+  "_uitleg": "Koppeling van OpenStreetMap-liften (way-id) aan Intermaps (id voor live open/dicht) en de naam zoals Intermaps hem gebruikt. skip = niet meenemen (geen lift voor skiërs of niet in bedrijf).",
+  "lifts": {
+    "25842594": {
+      "im": "70623",
+      "name": "8er Horbergjoch"
+    },
+    "25842657": {
+      "im": "70622",
+      "name": "6er Wanglspitz"
+    },
+    "25842760": {
+      "im": "70638",
+      "name": "6er Lämmerbichl"
+    },
+    "26158182": {
+      "im": "70529",
+      "name": "4er Nordhang"
+    },
+    "26158183": {
+      "im": "70449",
+      "name": "6 SB Knorren"
+    },
+    "26158184": {
+      "im": "70443",
+      "name": "6 SB Penken Express"
+    },
+    "26158261": {
+      "im": "70442",
+      "name": "8 SB Tappenalm"
+    },
+    "26158267": {
+      "im": "70621",
+      "name": "150er Tux"
+    },
+    "29159902": {
+      "im": "70620",
+      "name": "4er Rastkogel"
+    },
+    "29160837": {
+      "im": "70448",
+      "name": "4 SB Sun-Jet"
+    },
+    "29160839": {
+      "im": "70453",
+      "name": "Mittertrett"
+    },
+    "29160840": {
+      "im": "70444",
+      "name": "6 SB Schneekar"
+    },
+    "29160841": {
+      "im": "70445",
+      "name": "6 SB Unterbergalm"
+    },
+    "29160842": {
+      "im": "70446",
+      "name": "6 SB Gerent"
+    },
+    "29160843": {
+      "im": "70447",
+      "name": "4 SB Lärchwald"
+    },
+    "29160845": {
+      "im": "70527",
+      "name": "10er Finkenberg 1"
+    },
+    "29160846": {
+      "im": "70540",
+      "name": "6er Katzenmoos"
+    },
+    "29164678": {
+      "im": "70650",
+      "name": "6 SB Eggalm Nord"
+    },
+    "30978865": {
+      "im": "70439",
+      "name": "Penkenbahn"
+    },
+    "31892240": {
+      "im": "70461",
+      "name": "8 SB Ahorn"
+    },
+    "31892241": {
+      "im": "70463",
+      "name": "Filzenalmlift"
+    },
+    "31892242": {
+      "im": "70464",
+      "name": "Übungslift Ahorn"
+    },
+    "31892248": {
+      "im": "70459",
+      "name": "Ahornbahn"
+    },
+    "47511946": {
+      "im": "70649",
+      "name": "Eggalmbahn"
+    },
+    "47511949": {
+      "im": "70653",
+      "name": "6 SB Lattenalm"
+    },
+    "51781539": {
+      "im": "70528",
+      "name": "8er Finkenberg 2"
+    },
+    "51781540": {
+      "im": "70462",
+      "name": "Filzenlift"
+    },
+    "51781543": {
+      "im": "70460",
+      "name": "6 SB Ebenwald"
+    },
+    "68262826": {
+      "im": "70624",
+      "name": "Lämmerbichl (sleeplift)"
+    },
+    "93738823": {
+      "im": "70651",
+      "name": "Hinterangerlift"
+    },
+    "97725127": {
+      "im": "70450",
+      "name": "Kombibahn"
+    },
+    "130580355": {
+      "im": "70531",
+      "name": "Hasenmulde II"
+    },
+    "138971755": {
+      "skip": true
+    },
+    "156215470": {
+      "im": "70440",
+      "name": "Horbergbahn"
+    },
+    "156220204": {
+      "im": "70451",
+      "name": "Penkenkuli"
+    },
+    "208444895": {
+      "im": "70532",
+      "name": "Babylift Penkenjoch"
+    },
+    "209254360": {
+      "im": "70626",
+      "name": "Minilift 150er"
+    },
+    "331853331": {
+      "im": "70530",
+      "name": "Hasenmulde I"
+    },
+    "343558827": {
+      "im": "70452",
+      "name": "Babylift Penken"
+    },
+    "655440326": {
+      "im": "70441",
+      "name": "Möslbahn"
+    },
+    "1547790150": {
+      "im": "70441",
+      "name": "Möslbahn (eerste stuk)"
+    },
+    "821504772": {
+      "skip": true
+    },
+    "821504775": {
+      "skip": true
+    },
+    "1040656054": {
+      "im": "70456",
+      "name": "ÜbungsLand Penken"
+    },
+    "1040656056": {
+      "im": "70456",
+      "name": "ÜbungsLand Penken"
+    },
+    "1057114985": {
+      "im": "70457",
+      "name": "KinderLand Horberg"
+    },
+    "1257898107": {
+      "skip": true
+    }
+  }
+}

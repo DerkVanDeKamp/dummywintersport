@@ -1,0 +1,9 @@
+{
+  "name": "Hippach vandaag",
+  "short_name": "Hippach",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#eef3f7",
+  "theme_color": "#0b3d5c",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

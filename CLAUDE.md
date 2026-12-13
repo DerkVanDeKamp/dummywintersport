@@ -5,7 +5,7 @@
 
 ## Werkwijze met Derk
 
-- **Overal dezelfde vormgeving.** Soortgelijke lijsten, tabellen en onderdelen (bijvoorbeeld webcams en verkeerscams, sneeuwkaders, linklijsten) zien er overal in de app hetzelfde uit. Pas je er één aan, pas dan de tegenhangers mee aan. Leg gedeelde maten vast in CSS-variabelen of gedeelde classes in `style.css` (such as `--cam-gap`, `--radius-card`, `--radius-inner`, `--radius-media`, `--pad-card`, `--pad-inner`, `--fs-small`, `--glass-inner`, `--font-round`), zodat ze vanzelf gelijk blijven. Derk wil dit niet zelf hoeven bewaken.
+- **Overal dezelfde vormgeving.** Soortgelijke lijsten, tabellen en onderdelen (bijvoorbeeld webcams en verkeerscams, sneeuwkaders, linklijsten) zien er overal in de app hetzelfde uit. Pas je er één aan, pas dan de tegenhangers mee aan. Leg gedeelde maten vast in CSS-variabelen of gedeelde classes in `style.css` (zoals `--cam-gap`, `--radius-card`, `--radius-inner`, `--radius-media`, `--pad-card`, `--pad-inner`, `--fs-small`, `--glass-inner`, `--font-round`), zodat ze vanzelf gelijk blijven. Derk wil dit niet zelf hoeven bewaken.
 - **Ontwerp: iOS-widgets zoals de Fitness-app** (Derk koos dit in v4.2, na eerst de Weer-app in v4.0; reden: beter leesbaar). Blijf zo dicht mogelijk bij Apple: systeemlettertype, lichtgrijze achtergrond, witte ronde vakken (`--card`, `--radius-card`), gekleurde kop per onderwerp (`--head` met Apple-systeemkleuren `--c-*`), grote cijfers in `--font-round`. Licht en donker via `prefers-color-scheme`. De bewegende lucht staat uit.
 - **Eerst keuzes, dan bouwen.** Leg Derk bij elke vraag eerst 2 tot 4 opties voor, met één aanbevolen, en bouw pas na zijn keuze. Daarna zelf bouwen, mergen en releasen; Derk merget niet zelf.
 

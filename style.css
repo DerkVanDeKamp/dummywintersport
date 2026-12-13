@@ -1,0 +1,381 @@
+:root {
+  /* Ontwerp: iOS-widgets (zoals de Fitness- en Gezondheid-app). Grijze achtergrond, witte ronde
+     widgetvakken, een gekleurde kop per onderwerp en grote ronde cijfers. Licht en donker. */
+  color-scheme: light dark;
+  --bg: #f2f2f7;
+  --card: #ffffff;           /* vakken */
+  --glass-inner: #f2f2f7;    /* blokjes binnen een vak (naam blijft voor de gedeelde regels) */
+  --text: #000000;
+  --muted: #6e6e73;
+  --border: #e5e5ea;
+  --error: #d70015;
+  --blue: #007aff;
+  /* Kleur van de kop per onderwerp (systeemkleuren van Apple) */
+  --c-orange: #ff9500; --c-blue: #007aff; --c-teal: #30b0c7; --c-red: #ff3b30;
+  --c-indigo: #5856d6; --c-cyan: #32ade6; --c-green: #34c759; --c-pink: #ff2d55;
+  /* Gedeelde maten: soortgelijke onderdelen gebruiken overal dezelfde waarde. */
+  --radius-card: 22px;   /* vakken */
+  --radius-inner: 16px;  /* blokjes in een vak (tegels, dagen, links, meldingen) */
+  --radius-media: 14px;  /* webcams en verkeerscams */
+  --pad-card: 16px;
+  --pad-inner: 12px;
+  --gap-inner: 8px;
+  /* Lettermaten: titels in een blok, gewone tekst, grijze subregels, bijschriften */
+  --fs-title: 0.95rem;
+  --fs-body: 0.9rem;
+  --fs-sub: 0.85rem;
+  --fs-small: 0.8rem;
+  /* Meldingen en tegels met een kleurtint: geel = let op, groen = goed, rood = slecht */
+  --tint-warn: rgba(255, 204, 0, 0.25);
+  --tint-ok: rgba(52, 199, 89, 0.2);
+  --tint-bad: rgba(255, 59, 48, 0.2);
+  /* Lijsten met een lijntje tussen de regels */
+  --row-pad: 8px;
+  --font-round: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
+  --cam-gap: 28px;
+  --cam-ratio: 16 / 9;
+  /* Vaste kleuren per sneeuwmodel in grafieken: ICON, ECMWF, Météo-France. */
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --card: #1c1c1e;
+    --glass-inner: #2c2c2e;
+    --text: #ffffff;
+    --muted: #98989f;
+    --border: #38383a;
+    --error: #ff6961;
+    --blue: #0a84ff;
+    --c-orange: #ff9f0a; --c-blue: #0a84ff; --c-teal: #40c8e0; --c-red: #ff453a;
+    --c-indigo: #5e5ce6; --c-cyan: #64d2ff; --c-green: #30d158; --c-pink: #ff375f;
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --series-3: #00a888;
+  }
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.4;
+}
+header, main, footer { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+header { padding-top: max(20px, env(safe-area-inset-top)); }
+h1 { margin: 0; font-size: 34px; font-weight: 800; letter-spacing: 0.01em; color: var(--text); }
+/* Kop van een vak: gekleurd per onderwerp, zoals de widgets in de Fitness-app */
+h2 { margin: 0 0 12px; font-size: 1rem; font-weight: 600; color: var(--head, var(--c-blue)); }
+#glance { --head: var(--c-orange); } #today { --head: var(--c-blue); } #wind { --head: var(--c-teal); } #traffic { --head: var(--c-red); }
+#forecast { --head: var(--c-indigo); } #score { --head: var(--c-indigo); } #snow { --head: var(--c-cyan); } #avalanche { --head: var(--c-orange); }
+#liftstatus, #slopestatus { --head: var(--c-green); } #webcams { --head: var(--c-pink); }
+.muted { color: var(--muted); font-size: var(--fs-sub); }
+a { color: var(--blue); }
+.card {
+  background: var(--card);
+  border-radius: var(--radius-card);
+  padding: var(--pad-card);
+  margin: 14px 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+/* Gedeelde stijl voor blokjes binnen een vak */
+.inner, .chip, .now .place, .day-weather, .link, .day-snow-plain, .wind-tile {
+  background: var(--glass-inner);
+  border: 0;
+  border-radius: var(--radius-inner);
+}
+.loading { color: var(--muted); }
+.error { color: var(--error); }
+
+.now { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; row-gap: 0; }
+.now .place { padding: var(--pad-inner) 12px;
+  display: grid; grid-row: span 8; grid-template-rows: subgrid; row-gap: 2px; align-content: start; }
+.now .place-name { font-weight: 600; }
+.now .fact { font-size: var(--fs-body); }
+.now .temp { font-size: 2.6rem; font-weight: 700; line-height: 1.1; font-family: var(--font-round); }
+.now .icon { font-size: 1.6rem; }
+.facts { list-style: none; padding: 0; margin: 6px 0 0; font-size: var(--fs-body); }
+.facts li { margin: 2px 0; }
+
+.days {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--day-w, 92px);
+  grid-template-rows: repeat(4, auto);
+  column-gap: var(--day-gap, 10px);
+  row-gap: 10px;
+  width: max-content;
+}
+/* Dagen en sneeuwgrafiek scrollen samen, zodat elk punt onder zijn dag blijft staan */
+.days-scroll { overflow-x: auto; padding-bottom: 6px; }
+/* Subgrid: elke rij (dag, weer, sneeuw, totaal) is in alle kolommen even hoog */
+.day-col { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 10px; text-align: center; }
+.day-name { font-weight: 700; font-size: var(--fs-title); }
+.day-box { border-radius: var(--radius-inner); padding: var(--pad-inner) 4px; font-size: var(--fs-sub); }
+.day-weather .icon { font-size: 1.8rem; line-height: 1.2; }
+.day-weather .temps { font-weight: 600; margin: 4px 0 2px; }
+
+.danger { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.level {
+  width: 48px; height: 48px; border-radius: var(--radius-inner);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; font-weight: 700; color: #111;
+}
+.level-1 { background: #ccff66; }
+.level-2 { background: #ffff00; }
+.level-3 { background: #ff9900; }
+.level-4 { background: #ff0000; color: #fff; }
+.level-5 { background: #000; color: #fff; background-image: repeating-linear-gradient(45deg, #000 0 6px, #ff0000 6px 12px); }
+/* Lijsten met een lijntje tussen de regels (lawineregio's, sneeuwhoogte, wie voorspelt het best, routestappen) */
+.region, .station, .score-row, .route-step { padding: var(--row-pad) 0; border-top: 1px solid var(--border); }
+.region:first-child, .station:first-child, .score-row:first-child, .route-step:first-child { border-top: 0; padding-top: 0; }
+.problems { font-size: var(--fs-body); color: var(--muted); }
+
+.links { display: grid; gap: 8px; }
+.link {
+  display: flex; flex-direction: column;
+  text-decoration: none; color: var(--text);
+  padding: 12px;
+}
+.link-btn { background: none; font: inherit; text-align: left; cursor: pointer; width: 100%; }
+/* Grijze subregel onder een titel (links, routes, routestappen) */
+.link > span:not(.link-go), .link-main > span, .route-text > span { color: var(--muted); font-size: var(--fs-sub); }
+
+.cams { display: grid; grid-template-columns: 1fr; gap: var(--cam-gap); margin-bottom: 10px; }
+/* Webcams en verkeerscams: dezelfde beeldvorm, hoeken en bijschriften */
+.cam, .road-cam { margin: 0; font-size: var(--fs-small); color: var(--text); }
+.cam img, .cam video, .cam iframe, .road-cam img {
+  width: 100%; aspect-ratio: var(--cam-ratio); object-fit: cover; border: 0;
+  border-radius: var(--radius-media); display: block; background: var(--border);
+}
+.cam video { cursor: pointer; }
+.cam figcaption, .road-cam figcaption { font-size: var(--fs-small); margin-top: 4px; }
+
+footer { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+.cam-missing { aspect-ratio: var(--cam-ratio); border-radius: var(--radius-media); background: var(--border); color: var(--muted); display: flex; align-items: center; justify-content: center; }
+.cam[hidden] { display: none; }
+.cam-picker { margin-bottom: 12px; }
+.cam-picker summary { cursor: pointer; color: var(--blue); font-weight: 600; }
+.cam-toggles { columns: 200px; column-gap: 12px; margin-top: 8px; }
+.cam-toggles .cam-toggle { break-inside: avoid; margin-bottom: 6px; }
+.cam-toggle { display: flex; align-items: center; gap: 8px; font-size: var(--fs-body); }
+.cam-toggle input { width: 20px; height: 20px; }
+/* Vinkjes overal hetzelfde: blauwe rand als hij uit staat, blauw met wit vinkje als hij aan staat */
+input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none; flex: none; margin: 0;
+  width: 20px; height: 20px; border-radius: 6px;
+  border: 2px solid var(--blue); background: var(--card);
+  display: inline-grid; place-content: center; cursor: pointer;
+}
+input[type="checkbox"]::after { content: ""; width: 10px; height: 6px; border: 2px solid #fff; border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); opacity: 0; }
+input[type="checkbox"]:checked { background: var(--blue); border-color: var(--blue); }
+input[type="checkbox"]:checked::after { opacity: 1; }
+input[type="checkbox"]:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.legend { margin-top: 8px; }
+.day-snow {
+  background: hsl(var(--hue) 70% 90%);
+  border-top: 4px solid hsl(var(--hue) 65% 45%);
+  color: #13222e;
+}
+@media (prefers-color-scheme: dark) {
+  .day-snow { background: hsl(var(--hue) 40% 20%); border-top-color: hsl(var(--hue) 60% 50%); color: #fff; }
+}
+.day-snow-plain { border-top: 0; }
+.day-snow .src { font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; white-space: nowrap; opacity: 0.75; }
+.day-snow .src.best { font-weight: 800; opacity: 1; }
+.day-snow .amt { font-size: 1.1rem; font-weight: 600; line-height: 1.2; margin-bottom: 6px; }
+.day-snow .alt-diff { font-size: var(--fs-small); opacity: 0.85; padding-top: 6px; border-top: 1px solid rgba(127,127,127,0.3); }
+h3 { font-size: 1rem; margin: 0 0 6px; }
+h3 .muted { font-weight: 400; }
+.lift-group + .lift-group { margin-top: 14px; }
+/* Kolommen: eerst van boven naar beneden, dan naar rechts */
+.lift-list { list-style: none; padding: 0; margin: 0; columns: 190px; column-gap: 12px; }
+.lift-list .lift { break-inside: avoid; margin-bottom: 4px; }
+.lift { display: flex; align-items: center; gap: 8px; font-size: var(--fs-body); }
+.lift .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.lift-open .dot { background: var(--c-green); }
+.lift-closed .dot { background: var(--c-red); }
+.lift-other .dot { background: var(--c-orange); }
+.stations { list-style: none; padding: 0; margin: 0; }
+.station { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.station-hs { font-size: 1.2rem; font-weight: 700; font-family: var(--font-round); color: var(--text); white-space: nowrap; text-align: right; }
+.station-new { display: block; font-size: var(--fs-small); font-weight: 600; color: var(--muted); }
+.diff { width: 10px; height: 10px; border-radius: 2px; flex: none; display: inline-block; }
+.diff-easy { background: var(--c-blue); }
+.diff-intermediate { background: var(--c-red); }
+.diff-difficult { background: #000; box-shadow: 0 0 0 1px var(--muted); }
+.diff-route { background: var(--c-orange); transform: rotate(45deg); }
+.legend-diff { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.legend-diff .diff { margin-left: 6px; }
+.chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--gap-inner); }
+.chip { padding: var(--pad-inner); display: flex; flex-direction: column; font-size: var(--fs-small); color: var(--muted); }
+.chip-big { font-size: 1.7rem; font-weight: 700; font-family: var(--font-round); color: var(--text); }
+.chip-playlist { text-decoration: none; background: #1db954; color: #0b2e17; }
+.chip-playlist .chip-big { color: #fff; display: flex; align-items: center; gap: 8px; }
+.spotify-icon { width: 1.4em; height: 1.4em; flex: none; }
+.chip-playlist:active { filter: brightness(0.92); }
+.chip-aval { color: #13222e; }
+.chip-aval .chip-big { color: #13222e; }
+.chip-aval.level-4, .chip-aval.level-5 { color: #fff; }
+.chip-aval.level-4 .chip-big, .chip-aval.level-5 .chip-big { color: #fff; }
+.wind-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: var(--gap-inner); margin-bottom: 8px; }
+.wind-tiles-measured { display: contents; }
+.wind-tile { padding: var(--pad-inner) 8px; display: flex; flex-direction: column; gap: 2px; font-size: var(--fs-sub); min-width: 0; }
+.wind-title { font-weight: 600; font-size: var(--fs-title); }
+.wind-line { display: flex; align-items: center; gap: 4px; margin-top: 4px; white-space: nowrap; }
+.wind-speed { font-size: var(--fs-small); }
+.wind-low { background: var(--tint-ok); } .wind-mid { background: var(--tint-warn); } .wind-high { background: var(--tint-bad); }
+.wind-arrow { font-size: 1rem; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--card); color: var(--blue); flex: none; }
+.wind-big { font-size: 1.5rem; font-weight: 700; font-family: var(--font-round); }
+.road-cams { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--cam-gap); margin-bottom: 10px; }
+.road-warn, .road-ok { border-radius: var(--radius-inner); padding: var(--pad-inner) 12px; margin-bottom: 10px; font-weight: 600; color: var(--text); }
+.road-warn { background: var(--tint-warn); }
+.road-ok { background: var(--tint-ok); }
+.offline { position: sticky; top: 0; z-index: 10; background: #5c4400; color: #fff; text-align: center; padding: 8px; font-size: var(--fs-body); }
+
+/* Navigatie onderin */
+.tab-panel[hidden] { display: none; }
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  background: color-mix(in srgb, var(--card) 85%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  backdrop-filter: blur(20px) saturate(1.8);
+  border-top: 0.5px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tabbar button {
+  appearance: none; border: 0; background: none; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 8px 0 10px; font: inherit; font-size: 0.72rem; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap;
+  color: var(--muted);
+  -webkit-tap-highlight-color: transparent;
+}
+.tabbar .ti { font-size: 1.35rem; line-height: 1; filter: grayscale(1); opacity: 0.55; }
+.tabbar button.active { color: var(--blue); }
+.tabbar button.active .ti { filter: none; opacity: 1; }
+
+/* Kop en voet */
+header .muted { text-transform: uppercase; font-size: 12px; font-weight: 600; letter-spacing: 0.03em; }
+footer, footer a { color: var(--muted); }
+
+/* Wat is nieuw */
+.whatsnew-link { background: none; border: 0; padding: 8px 0; font: inherit; color: var(--blue); text-decoration: none; cursor: pointer; }
+.whatsnew-dot { display: inline-block; width: 8px; height: 8px; margin-left: 6px; border-radius: 50%; background: var(--c-red); vertical-align: middle; }
+.whatsnew-dot[hidden] { display: none; }
+.whatsnew { width: min(92vw, 560px); max-height: 80vh; border: 0; border-radius: var(--radius-card); padding: 0 20px 20px; color: var(--text); background: var(--card); }
+.whatsnew::backdrop { background: rgba(0,0,0,0.5); }
+.whatsnew-head { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; background: var(--card); padding-top: 16px; }
+.whatsnew-head h2 { margin: 0; font-size: 1.1rem; color: var(--text); }
+.whatsnew-head button { background: none; border: 0; color: var(--text); font-size: 20px; cursor: pointer; padding: 4px 8px; }
+.whatsnew h3 { margin: 18px 0 6px; font-size: 1rem; }
+.whatsnew ul { margin: 0; padding-left: 20px; }
+.whatsnew li { margin: 4px 0; }
+
+/* Wie voorspelt het best? */
+.score-list { list-style: none; padding: 0; margin: 8px 0; }
+.score-row { display: flex; gap: 10px; align-items: flex-start; }
+.score-medal { font-size: 1.5rem; line-height: 1; width: 1.6rem; flex: none; }
+.score-days summary { cursor: pointer; font-weight: 600; margin: 6px 0; }
+/* Gedeelde tabelstijl: alle tabellen in de app zien er zo uit.
+   Eerste kolom (label) links, de rest even breed en rechts uitgelijnd met cijfers recht onder elkaar. */
+.data-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: var(--fs-sub); font-variant-numeric: tabular-nums; }
+.data-table th, .data-table td { text-align: right; padding: 4px 6px; border-top: 1px solid var(--border); white-space: nowrap; }
+.data-table th { font-weight: 600; }
+.data-table th:first-child, .data-table td:first-child { text-align: left; width: 30%; }
+.stale { font-size: var(--fs-sub); font-weight: 600; color: var(--text); background: var(--tint-warn); border-radius: var(--radius-inner); padding: 6px var(--pad-inner); }
+
+/* Verversknop rechtsboven in een vak */
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.refresh { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--glass-inner); color: var(--blue); font-size: 1.15rem; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+.refresh:active { transform: scale(0.92); }
+.refresh.spinning { animation: refresh-spin 0.8s linear infinite; pointer-events: none; opacity: 0.6; }
+@keyframes refresh-spin { to { transform: rotate(360deg); } }
+
+/* Inklapbaar vak: de titel is de knop */
+.collapse > summary { list-style: none; cursor: pointer; }
+.collapse > summary::-webkit-details-marker { display: none; }
+.collapse > summary h2 { display: flex; align-items: center; gap: 8px; margin: 0; }
+.collapse[open] > summary h2 { margin-bottom: 0; }
+.collapse > summary h2::after { content: "▾"; margin-left: auto; font-size: var(--fs-body); color: var(--muted); transition: transform 0.2s; }
+.collapse > summary h2 .refresh { margin-left: auto; }
+.collapse > summary h2:has(.refresh)::after { margin-left: 0; }
+.collapse[open] > summary h2::after { transform: rotate(180deg); }
+.collapse[open] > summary { margin-bottom: 12px; }
+.collapse #score-teaser { font-weight: 600; margin-top: 4px; }
+.collapse #score-teaser:empty { display: none; }
+@keyframes refreshed-flash { from { background: var(--tint-ok); } to { background: transparent; } }
+.refreshed { animation: refreshed-flash 1.2s ease-out; border-radius: var(--radius-inner); }
+.score-history { display: block; font-weight: 400; font-size: var(--fs-small); margin-top: 2px; }
+
+/* Grafiek: opgetelde sneeuw per model */
+.cum-chart { margin: 14px 0 4px; width: max-content; }
+.cum-chart figcaption { font-size: var(--fs-body); margin-bottom: 4px; }
+.cum-chart svg { display: block; }
+/* Titel, legenda en cijfers blijven in beeld als je de dagen opzij schuift */
+.cum-chart figcaption, .cc-legend, .cc-readout { position: sticky; left: 0; max-width: calc(min(100vw, 720px) - 64px); }
+.cc-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: var(--fs-small); margin-bottom: 4px; }
+.cc-key { display: inline-flex; align-items: center; gap: 6px; }
+.cc-key i { width: 14px; height: 3px; border-radius: 2px; background: var(--c); display: inline-block; }
+.cc-grid { stroke: var(--border); stroke-width: 1; }
+.cc-axis { fill: var(--muted); font-size: 9px; }
+.cc-line { fill: none; stroke: var(--c); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.cc-end { fill: var(--c); stroke: var(--card); stroke-width: 2; }
+.cc-cross { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.cc-hit { fill: transparent; cursor: pointer; }
+.cc-readout { min-height: 1.3em; margin-top: 2px; }
+
+/* Lange tekst ingekort tot 4 regels, tik op "Lees meer" voor alles */
+.more > summary { list-style: none; cursor: pointer; }
+.more > summary::-webkit-details-marker { display: none; }
+.more-text { margin: 0; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.more-link { color: var(--blue); font-weight: 600; font-size: var(--fs-body); }
+.more[open] > summary { display: none; }
+.more p { margin: 0 0 8px; }
+#snowpack { --head: var(--c-blue); }
+
+/* Link met een actie rechts (bijvoorbeeld "Route ›") */
+.link-row { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; }
+.link-main { display: flex; flex-direction: column; min-width: 0; }
+.link-go { flex: none; color: var(--blue); font-weight: 600; font-size: var(--fs-body); }
+/* Route: één kaart onderaan Pistes & route met twee delen (Route op de berg, Naar de lift) */
+#route { --head: var(--c-green); }
+.route-part + .route-part { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+.links + .legend + .links { margin-top: 8px; }
+
+/* Skidag-cijfer in de dagkolom: kleur van rood (1) via geel naar groen (10) */
+.ski-score { margin-top: 4px; font-family: var(--font-round); font-weight: 700; font-size: var(--fs-title); color: hsl(calc((var(--score) - 1) * 13) 70% 38%); }
+@media (prefers-color-scheme: dark) { .ski-score { color: hsl(calc((var(--score) - 1) * 13) 70% 60%); } }
+
+/* Pistekaart: ingebedde kaart, pas bruikbaar na een tik zodat je de pagina gewoon kunt scrollen */
+#pistemap { --head: var(--c-green); }
+.map-wrap { position: relative; }
+.map-wrap iframe { display: block; width: 100%; height: 60vh; min-height: 320px; max-height: 560px; border: 0; border-radius: var(--radius-media); background: var(--border); }
+.map-cover { position: absolute; inset: 0; border: 0; border-radius: var(--radius-media); background: rgba(0, 0, 0, 0.08); color: #fff; font: inherit; font-weight: 600; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); cursor: pointer; }
+.map-cover[hidden] { display: none; }
+
+/* Route op de berg: formulier in iOS-stijl en een stappenlijst */
+.route-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-inner); }
+.route-field { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px var(--pad-inner); background: var(--glass-inner); border-radius: var(--radius-inner); }
+.route-field > span { width: 44px; flex: none; color: var(--muted); font-size: var(--fs-body); }
+.route-field select { flex: 1; min-width: 0; font: inherit; font-weight: 600; color: var(--text); background: transparent; border: 0; padding: 2px 20px 2px 0; -webkit-appearance: none; appearance: none; }
+.route-field select:focus-visible { outline: 2px solid var(--blue); border-radius: 6px; }
+.segmented { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 2px; background: var(--glass-inner); border-radius: 10px; }
+.segmented button { font: inherit; font-size: var(--fs-body); font-weight: 500; color: var(--text); background: transparent; border: 0; border-radius: 8px; padding: 6px 4px; cursor: pointer; }
+.segmented button[aria-checked="true"] { background: var(--card); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+.route-go { font: inherit; font-weight: 600; color: #fff; background: var(--blue); border: 0; border-radius: var(--radius-inner); padding: 12px; cursor: pointer; }
+.route-go:active { filter: brightness(0.9); }
+#sr-result:not(:empty) { margin-top: 14px; }
+.route-total { font-size: 1rem; margin-bottom: 8px; }
+.route-min { font-family: var(--font-round); font-size: 1.7rem; font-weight: 700; }
+.route-steps { list-style: none; padding: 0; margin: 0 0 8px; }
+.route-step { display: flex; align-items: center; gap: 12px; }
+.route-icon { width: 20px; flex: none; display: flex; justify-content: center; }
+.route-icon .diff { width: 12px; height: 12px; }
+.route-text { display: flex; flex-direction: column; min-width: 0; }
+.route-field::after { content: "›"; position: absolute; right: var(--pad-inner); top: 50%; transform: translateY(-50%) rotate(90deg); color: var(--muted); font-size: 1.1rem; pointer-events: none; }
