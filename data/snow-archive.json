@@ -1,0 +1,108 @@
+{
+ "about": "Sneeuwarchief Mayrhofen. Per datum: measured = gemeten nieuwe sneeuw (cm) in de 24 uur tot 07:00 (mediaan van de stations, negatief telt als 0); forecasts = wat elk model die ochtend verwachtte per venster van 24 uur tot 07:00 op de genoemde dag, voor de Penken (2000 m).",
+ "models": {
+  "IC": "ICON (DWD) (icon_seamless)",
+  "EC": "ECMWF (ecmwf_ifs)",
+  "MF": "Météo-France (meteofrance_seamless)"
+ },
+ "days": {
+  "2026-12-12": {
+   "measured": {
+    "median": 15.6,
+    "stations": {
+     "Lämmerbichlalm": {
+      "hsd24": 15.578,
+      "hs": 65.7
+     },
+     "Brandberg Kolmhaus": {
+      "hsd24": 9,
+      "hs": 57
+     },
+     "Tuxerjoch Schneestation": {
+      "hsd24": 16.35,
+      "hs": 52.2
+     }
+    },
+    "file": "https://static.avalanche.report/weather_stations/2026-12-12_06-00_stations.geojson"
+   },
+   "forecasts": {
+    "IC": {
+     "2026-12-13": 0,
+     "2026-12-14": 5.8,
+     "2026-12-15": 12,
+     "2026-12-16": 0,
+     "2026-12-17": 0,
+     "2026-12-18": 0,
+     "2026-12-19": 0.1
+    },
+    "EC": {
+     "2026-12-13": 0.4,
+     "2026-12-14": 6.3,
+     "2026-12-15": 5,
+     "2026-12-16": 0.3,
+     "2026-12-17": 0,
+     "2026-12-18": 0,
+     "2026-12-19": 2.9
+    },
+    "MF": {
+     "2026-12-13": 0,
+     "2026-12-14": 17.1,
+     "2026-12-15": 17.5,
+     "2026-12-16": 3.9
+    }
+   },
+   "savedAt": "2026-12-12T08:01:06.606Z"
+  },
+  "2026-12-13": {
+   "measured": {
+    "median": 0,
+    "stations": {
+     "Lämmerbichlalm": {
+      "hsd24": -6.077,
+      "hs": 59.065
+     },
+     "Brandberg Kolmhaus": {
+      "hsd24": null,
+      "hs": 66
+     },
+     "Tuxerjoch Schneestation": {
+      "hsd24": -6.687,
+      "hs": 44.3
+     }
+    },
+    "file": "https://static.avalanche.report/weather_stations/2026-12-13_06-00_stations.geojson"
+   },
+   "forecasts": {
+    "IC": {
+     "2026-12-14": 6.7,
+     "2026-12-15": 7.8,
+     "2026-12-16": 0,
+     "2026-12-17": 0,
+     "2026-12-18": 0,
+     "2026-12-19": 0
+    },
+    "EC": {
+     "2026-12-14": 3.6,
+     "2026-12-15": 8.8,
+     "2026-12-16": 0.4,
+     "2026-12-17": 0,
+     "2026-12-18": 0.4,
+     "2026-12-19": 4.3,
+     "2026-12-20": 9.2
+    },
+    "MF": {
+     "2026-12-14": 7,
+     "2026-12-15": 14,
+     "2026-12-16": 1.4,
+     "2026-12-17": 0
+    }
+   },
+   "savedAt": "2026-12-13T09:51:19.910Z"
+  }
+ },
+ "stations": [
+  "Lämmerbichlalm",
+  "Tuxerjoch Schneestation",
+  "Brandberg Kolmhaus"
+ ]
+}

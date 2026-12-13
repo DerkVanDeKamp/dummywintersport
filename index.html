@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hippach vandaag</title>
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Hippach">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Hippach vandaag</h1>
+    <p id="updated" class="muted">Laden…</p>
+  </header>
+
+  <div id="offline" class="offline" hidden>Je bent offline. Je ziet de laatst opgehaalde gegevens.</div>
+
+  <main>
+    <div class="tab-panel" id="tab-vandaag" data-tab="vandaag">
+      <section id="glance" class="card">
+        <h2>Vandaag in één oogopslag</h2>
+        <div id="summary" class="chips"></div>
+      </section>
+
+      <section id="today" class="card">
+        <h2>Nu op de berg</h2>
+        <div id="today-body" class="loading">Weer ophalen…</div>
+      </section>
+
+      <section id="wind" class="card">
+        <h2>Wind op de Penken</h2>
+        <div id="wind-body" class="loading">Wind ophalen…</div>
+      </section>
+
+      <section id="traffic" class="card">
+        <h2>Onderweg</h2>
+        <div id="traffic-body" class="loading">Wegverwachting ophalen…</div>
+      </section>
+    </div>
+
+    <div class="tab-panel" id="tab-sneeuw" data-tab="sneeuw">
+      <section id="forecast" class="card">
+        <h2 class="card-head">Komende dagen<button type="button" class="refresh" data-refresh="forecast" aria-label="Verversen" title="Verversen">↻</button></h2>
+        <div id="forecast-body" class="loading">Verwachting ophalen…</div>
+      </section>
+
+      <section id="score" class="card">
+        <details class="collapse">
+          <summary><h2>Wie voorspelt het best?<button type="button" class="refresh" data-refresh="score" aria-label="Verversen" title="Verversen">↻</button></h2><div id="score-teaser" class="muted"></div></summary>
+          <div id="score-body" class="loading">Verwachtingen en metingen vergelijken…</div>
+        </details>
+      </section>
+
+      <section id="snowpack" class="card">
+        <h2 class="card-head">Sneeuwtoestand<button type="button" class="refresh" data-refresh="snowpack" aria-label="Verversen" title="Verversen">↻</button></h2>
+        <div id="snowpack-body" class="loading">Bulletin ophalen…</div>
+      </section>
+
+      <section id="snow" class="card">
+        <h2 class="card-head">Sneeuwhoogte (gemeten)<button type="button" class="refresh" data-refresh="snow" aria-label="Verversen" title="Verversen">↻</button></h2>
+        <div id="snow-body" class="loading">Meetstations ophalen…</div>
+      </section>
+
+      <section id="avalanche" class="card">
+        <h2 class="card-head">Lawinegevaar<button type="button" class="refresh" data-refresh="avalanche" aria-label="Verversen" title="Verversen">↻</button></h2>
+        <div id="avalanche-body" class="loading">Bulletin ophalen…</div>
+      </section>
+    </div>
+
+    <div class="tab-panel" id="tab-pistes" data-tab="pistes">
+      <section id="liftstatus" class="card">
+        <h2 class="card-head">Liften open of dicht<button type="button" class="refresh" data-refresh="lifts" aria-label="Verversen" title="Verversen">↻</button></h2>
+        <div id="liftstatus-body" class="loading">Liftstatus ophalen…</div>
+      </section>
+
+      <section id="slopestatus" class="card">
+        <h2 class="card-head">Pistes open of dicht<button type="button" class="refresh" data-refresh="lifts" aria-label="Verversen" title="Verversen">↻</button></h2>
+        <div id="slopestatus-body" class="loading">Pistestatus ophalen…</div>
+      </section>
+
+      <section id="pistemap" class="card">
+        <h2>Pistekaart</h2>
+        <div class="map-wrap">
+          <iframe id="pistemap-frame" title="Pistekaart Mayrhofen" loading="lazy" src="https://zillertal.intermaps.com/mayrhofen?lang=de"></iframe>
+          <button type="button" class="map-cover" id="pistemap-cover">Tik om de kaart te gebruiken</button>
+        </div>
+        <p class="muted legend">De officiële kaart van Mayrhofen (Intermaps), met liften en pistes groen als ze open zijn en rood als ze dicht zijn. Knijp om in te zoomen.</p>
+        <div class="links"><a class="link" href="https://zillertal.intermaps.com/mayrhofen?lang=de" target="_blank" rel="noopener"><strong>Kaart op volledig scherm</strong></a></div>
+      </section>
+
+      <section id="route" class="card">
+        <h2>Route</h2>
+        <div class="route-part">
+          <h3>Route op de berg</h3>
+          <div id="skiroute-body" class="loading">Routeplanner laden…</div>
+        </div>
+        <div class="route-part">
+          <h3>Naar de lift</h3>
+          <div id="routes-body"></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="tab-panel" id="tab-webcams" data-tab="webcams">
+      <section id="webcams" class="card">
+        <h2>Webcams</h2>
+        <div id="webcams-body"></div>
+      </section>
+    </div>
+
+    <div class="tab-panel" id="tab-links" data-tab="links">
+      <div id="links-body"></div>
+    </div>
+  </main>
+
+  <footer class="muted">
+    <button type="button" id="whatsnew-open" class="whatsnew-link">Wat is nieuw<span id="whatsnew-version"></span><span id="whatsnew-dot" class="whatsnew-dot" hidden></span></button>
+  </footer>
+
+  <dialog id="whatsnew" class="whatsnew">
+    <div class="whatsnew-head">
+      <h2>Wat is nieuw</h2>
+      <button type="button" id="whatsnew-close" aria-label="Sluiten">✕</button>
+    </div>
+    <div id="whatsnew-body">Laden…</div>
+  </dialog>
+
+  <nav class="tabbar" aria-label="Navigatie">
+    <button type="button" data-tab="vandaag"><span class="ti">☀️</span><span>Vandaag</span></button>
+    <button type="button" data-tab="sneeuw"><span class="ti">❄️</span><span>Sneeuw</span></button>
+    <button type="button" data-tab="pistes"><span class="ti">🚡</span><span>Pistes &amp; route</span></button>
+    <button type="button" data-tab="webcams"><span class="ti">📷</span><span>Webcams</span></button>
+    <button type="button" data-tab="links"><span class="ti">🔗</span><span>Links</span></button>
+  </nav>
+
+  <script src="config.js"></script>
+  <script src="skiroute.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
