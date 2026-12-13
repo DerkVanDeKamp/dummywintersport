@@ -1,0 +1,34 @@
+# Skinetwerk voor de routeplanner opnieuw ophalen uit OpenStreetMap (data/ski-osm.json + data/ski-network.json).
+# Handmatig te starten (Actions > Skinetwerk > Run workflow). Liften en pistes veranderen zelden.
+# Lokaal opnieuw bouwen zonder ophalen: node scripts/ski-network.mjs
+name: Skinetwerk
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ski-network-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  network:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: OpenStreetMap en hoogtes ophalen, netwerk bouwen
+        run: node scripts/ski-network.mjs --fetch
+      - name: Opslaan in de repo
+        run: |
+          git config user.name "skinetwerk-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ski-osm.json data/ski-network.json
+          if git diff --cached --quiet; then echo "Niets nieuws"; exit 0; fi
+          git commit -m "Skinetwerk uit OpenStreetMap $(TZ=Europe/Vienna date +%F)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
