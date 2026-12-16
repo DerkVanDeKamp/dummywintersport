@@ -175,7 +175,24 @@
    "savedAt": "2026-12-15T06:42:25.916Z"
   },
   "2026-12-16": {
-   "measured": null,
+   "measured": {
+    "median": 0,
+    "stations": {
+     "Lämmerbichlalm": {
+      "hsd24": -1.713,
+      "hs": 60.5
+     },
+     "Brandberg Kolmhaus": {
+      "hsd24": -7,
+      "hs": 71
+     },
+     "Tuxerjoch Schneestation": {
+      "hsd24": -1.568,
+      "hs": 51.7
+     }
+    },
+    "file": "https://static.avalanche.report/weather_stations/2026-12-16_06-00_stations.geojson"
+   },
    "forecasts": {
     "IC": {
      "2026-12-17": 0,
@@ -197,12 +214,12 @@
     },
     "MF": {
      "2026-12-17": 0,
-     "2026-12-18": 0.8,
+     "2026-12-18": 0.4,
      "2026-12-19": 6,
      "2026-12-20": 6.4
     }
    },
-   "savedAt": "2026-12-16T04:21:21.790Z"
+   "savedAt": "2026-12-16T06:37:24.134Z"
   }
  },
  "stations": [
